@@ -1,0 +1,339 @@
+# Проверка контрагентов
+
+Проверка выполнена чтением настроенной базы. Совпадения требуют ручной проверки.
+
+## База reference_service
+
+Всего записей: 842. С возможными дублями: 49. С незаполненными основными полями: 277.
+
+### Возможные дубли
+
+- АССОЦИАЦИЯ "СТРОЙСПЕЦПРОЕКТ" (`020f6886-edcf-4ab3-9292-fa47f6ba5722`) ↔ АССОЦИАЦИЯ "СТРОЙСПЕЦПРОЕКТ" (`03ecd61e-d6b8-47f3-9120-2e06d115ad3a`); совпадение: inn, name, ogrn
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`0a827c01-aac1-40e9-af14-327fa6b3e04a`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`603e9e9e-ae71-48ee-a401-b349f0e36d4b`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`0a827c01-aac1-40e9-af14-327fa6b3e04a`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`7b9de941-99d9-4f77-afbb-0975f1bbecd5`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`0a827c01-aac1-40e9-af14-327fa6b3e04a`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`d36edd08-2f63-4f1e-a16a-d6b12dcb7a91`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`0a827c01-aac1-40e9-af14-327fa6b3e04a`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`dc1be9ff-c4ee-45f2-97b8-b86fa462341c`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`0a827c01-aac1-40e9-af14-327fa6b3e04a`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`eb39865f-2a52-4b01-928d-52ead739b56a`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`0a827c01-aac1-40e9-af14-327fa6b3e04a`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`efc51020-6588-4d1a-9186-3cd80f498eaf`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`603e9e9e-ae71-48ee-a401-b349f0e36d4b`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`7b9de941-99d9-4f77-afbb-0975f1bbecd5`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`603e9e9e-ae71-48ee-a401-b349f0e36d4b`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`d36edd08-2f63-4f1e-a16a-d6b12dcb7a91`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`603e9e9e-ae71-48ee-a401-b349f0e36d4b`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`dc1be9ff-c4ee-45f2-97b8-b86fa462341c`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`603e9e9e-ae71-48ee-a401-b349f0e36d4b`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`eb39865f-2a52-4b01-928d-52ead739b56a`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`603e9e9e-ae71-48ee-a401-b349f0e36d4b`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`efc51020-6588-4d1a-9186-3cd80f498eaf`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`7b9de941-99d9-4f77-afbb-0975f1bbecd5`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`d36edd08-2f63-4f1e-a16a-d6b12dcb7a91`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`7b9de941-99d9-4f77-afbb-0975f1bbecd5`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`dc1be9ff-c4ee-45f2-97b8-b86fa462341c`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`7b9de941-99d9-4f77-afbb-0975f1bbecd5`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`eb39865f-2a52-4b01-928d-52ead739b56a`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`7b9de941-99d9-4f77-afbb-0975f1bbecd5`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`efc51020-6588-4d1a-9186-3cd80f498eaf`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`d36edd08-2f63-4f1e-a16a-d6b12dcb7a91`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`dc1be9ff-c4ee-45f2-97b8-b86fa462341c`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`d36edd08-2f63-4f1e-a16a-d6b12dcb7a91`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`eb39865f-2a52-4b01-928d-52ead739b56a`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`d36edd08-2f63-4f1e-a16a-d6b12dcb7a91`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`efc51020-6588-4d1a-9186-3cd80f498eaf`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`dc1be9ff-c4ee-45f2-97b8-b86fa462341c`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`eb39865f-2a52-4b01-928d-52ead739b56a`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`dc1be9ff-c4ee-45f2-97b8-b86fa462341c`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`efc51020-6588-4d1a-9186-3cd80f498eaf`); совпадение: name
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`eb39865f-2a52-4b01-928d-52ead739b56a`) ↔ ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`efc51020-6588-4d1a-9186-3cd80f498eaf`); совпадение: name
+- ИП Роздухов Максим Евгеньевич (`01033c1e-3aa9-4582-b711-7c6987a80474`) ↔ ИП Роздухов Максим Евгеньевич (`be4fbd2d-d1cd-4c79-b651-0636de85317f`); совпадение: name
+- ИП Степановская Ирина Александровна (`763c2e72-911b-4511-a4ca-5b107c534736`) ↔ ИП Степановская Ирина Александровна (`c0f96784-9d47-4591-99e0-8acb76196a6c`); совпадение: inn, name, ogrnip
+- ИП Титов Леонид Олегович (`6cc876ef-c149-4f53-a0c3-f316ac20cd61`) ↔ ИП Титов Леонид Олегович (`991db160-a2ed-44cc-9fee-956342fbd60d`); совпадение: inn, name, ogrnip
+- МЕТАЛЛ ТРЕЙДИНГ ООО (`37629ced-d2ed-461c-8ff0-8150edea2b81`) ↔ ООО "МЕТАЛЛ ТРЕЙДИНГ" (`ca1f37d3-e27e-47c2-a553-48a5ec427f5f`); совпадение: inn
+- МИ ФНС России по управлению долгом (`cbc50629-aaa6-4049-9e66-d82e8c6dc99c`) ↔ МИ ФНС России по управлению долгом (`ea74e046-8239-481e-a771-edcd90339f8e`); совпадение: inn, name
+- ООО "АРТЭК" (`74377ea4-f2dd-4d05-bcaa-8808868d9bc5`) ↔ ООО "АРТЭК+" (`c27f1b59-5576-4e18-b2bf-42fc0b86e135`); совпадение: name
+- ООО "ЛЬДИНКА" (`0105ff9a-9baf-4fde-a5c7-b75ce4140501`) ↔ ООО "ЛЬДИНКА" (`87df0ab4-45f8-46e9-af32-9328f87658fc`); совпадение: inn, name, ogrn
+- ООО "ПРОФСТРОЙГРУПП" (`8aae5efa-ef05-48ed-985a-7d6896615867`) ↔ ООО "ПРОФСТРОЙГРУПП" (`c0f55fc6-ae9d-49ef-a2c1-3d6f55f02fcd`); совпадение: inn, name, ogrn
+- ООО "РС" (`3784a2eb-e462-45c1-b1e6-864c3b3b047d`) ↔ ООО "РС" (`eb1185f8-bf06-4436-8e30-8aee9ea1f272`); совпадение: inn, name, ogrn
+- ООО "РСК" (`ef4efb7b-c168-4f90-9f3e-a2a20ff9a0cf`) ↔ ООО "РСК" (`f3dd8862-0111-4087-8228-9a5620e65305`); совпадение: inn, name, ogrn
+- ООО "СЕВСТРОЙТОРГ" (`8c76274a-9f81-4b2f-bb6b-91e618ec87aa`) ↔ ООО "СЕВСТРОЙТОРГ" (`bbf4b8a2-9080-4328-973b-c74c1283c789`); совпадение: name
+- ООО "СИСТЕМА ПБО" (`296c4ec1-599b-4a1d-aea1-996711da9e19`) ↔ ООО "СИСТЕМА ПБО" (`2c17271c-b4e8-4314-b906-5e19000c1f0e`); совпадение: name
+- ООО "СИСТЕМА ПБО" (`296c4ec1-599b-4a1d-aea1-996711da9e19`) ↔ ООО "СИСТЕМА ПБО" (`fb95887d-c457-467f-a2d6-4a763595e22d`); совпадение: name
+- ООО "СИСТЕМА ПБО" (`2c17271c-b4e8-4314-b906-5e19000c1f0e`) ↔ ООО "СИСТЕМА ПБО" (`fb95887d-c457-467f-a2d6-4a763595e22d`); совпадение: name
+- ООО "СТРОЙГАРАНТ" (`12437a2d-8309-40a8-9865-a7e9ca173870`) ↔ ООО «СтройГарант» (`f06674da-1e96-473c-824c-68315e01fc7d`); совпадение: name
+- ООО "ТЭМ" (`02b566cd-13fc-47aa-8c55-0d89b64f288c`) ↔ ООО "ТЭМ" (`8a72526e-0e31-4fc3-8005-179fcc0cdc13`); совпадение: name
+- ООО «АДМ» (`3129aaf3-ca9d-4219-a9a5-b7b738f3dac8`) ↔ ООО «АДМ» (`a2479520-a4a9-4dd5-9de3-f78ceeb9408e`); совпадение: inn, name, ogrn
+- ООО СЗ "ГАЛАКТИКА" (`45d14651-f713-4d2e-bcb3-76953f25da3f`) ↔ ООО СЗ "ГАЛАКТИКА" (`b16d6b0b-faa7-469c-ba9e-8804975da465`); совпадение: name
+- ООО СЗ "ГАЛАКТИКА" (`45d14651-f713-4d2e-bcb3-76953f25da3f`) ↔ ООО СЗ "ГАЛАКТИКА" (`b57405a4-b8ce-4821-8ef8-f831990a31c9`); совпадение: name
+- ООО СЗ "ГАЛАКТИКА" (`b16d6b0b-faa7-469c-ba9e-8804975da465`) ↔ ООО СЗ "ГАЛАКТИКА" (`b57405a4-b8ce-4821-8ef8-f831990a31c9`); совпадение: name
+- ООО СЗ "ДВИНА-ФИНАНС" (`4f74f2e4-3938-4e71-b9ae-31516e9b0064`) ↔ ООО СЗ "ДВИНА-ФИНАНС" (`8d8805cd-9fb4-4844-9bec-8be46690dc9f`); совпадение: name
+- ООО СЗ "ДВИНА-ФИНАНС" (`4f74f2e4-3938-4e71-b9ae-31516e9b0064`) ↔ ООО СЗ "ДВИНА-ФИНАНС" (`c3469814-93f2-4576-a858-5c970f5c2cb5`); совпадение: name
+- ООО СЗ "ДВИНА-ФИНАНС" (`4f74f2e4-3938-4e71-b9ae-31516e9b0064`) ↔ ООО СЗ "ДВИНА-ФИНАНС" (`c54975de-a3fc-47a8-9799-c4a7a0eca3c6`); совпадение: name
+- ООО СЗ "ДВИНА-ФИНАНС" (`8d8805cd-9fb4-4844-9bec-8be46690dc9f`) ↔ ООО СЗ "ДВИНА-ФИНАНС" (`c3469814-93f2-4576-a858-5c970f5c2cb5`); совпадение: name
+- ООО СЗ "ДВИНА-ФИНАНС" (`8d8805cd-9fb4-4844-9bec-8be46690dc9f`) ↔ ООО СЗ "ДВИНА-ФИНАНС" (`c54975de-a3fc-47a8-9799-c4a7a0eca3c6`); совпадение: name
+- ООО СЗ "ДВИНА-ФИНАНС" (`c3469814-93f2-4576-a858-5c970f5c2cb5`) ↔ ООО СЗ "ДВИНА-ФИНАНС" (`c54975de-a3fc-47a8-9799-c4a7a0eca3c6`); совпадение: name
+- ФГБУ "СЭУ ФПС №93 "ИПЛ" МЧС РОССИИ" (`8bbc16b9-9246-463b-8d32-8d95c5c717a7`) ↔ ФГБУ "СЭУ ФПС №93 "ИПЛ" МЧС РОССИИ" (`e6a3e21f-a7d8-4c18-b6d7-4124f8a6b8fa`); совпадение: inn, name, ogrn
+
+### Незаполненные основные поля
+
+- 22c537fd-1b6c-45b0-a610-75731ba364a2 (`22c537fd-1b6c-45b0-a610-75731ba364a2`): short_name, full_name, inn, ogrnip, person_id
+- 28086aaf-43a7-4103-b4f1-ca4471cb7bdd (`28086aaf-43a7-4103-b4f1-ca4471cb7bdd`): short_name, full_name, inn, ogrnip, person_id
+- 37962a5e-6585-423c-93ac-85a7b7c2d0b7 (`37962a5e-6585-423c-93ac-85a7b7c2d0b7`): short_name, full_name, inn, ogrnip, person_id
+- 3f7b288a-2cb5-45d7-a192-4bec7dac7cda (`3f7b288a-2cb5-45d7-a192-4bec7dac7cda`): short_name, full_name, inn, ogrnip, person_id
+- 4e93a014-ce2c-49d2-a4b4-80fc623c67a1 (`4e93a014-ce2c-49d2-a4b4-80fc623c67a1`): short_name, full_name, inn, ogrnip, person_id
+- 5a6eb00c-1204-4f6f-9043-a7e5c406c14b (`5a6eb00c-1204-4f6f-9043-a7e5c406c14b`): short_name, full_name, inn, ogrnip, person_id
+- 80394e51-34e2-4699-8896-cd7aadd0c229 (`80394e51-34e2-4699-8896-cd7aadd0c229`): short_name, full_name, inn, ogrnip, person_id
+- 93806b8e-9b2f-48d2-b86d-a4cc3ec9d2b7 (`93806b8e-9b2f-48d2-b86d-a4cc3ec9d2b7`): short_name, full_name, inn, ogrnip, person_id
+- b1691af5-dc65-423b-a84d-272719687469 (`b1691af5-dc65-423b-a84d-272719687469`): short_name, full_name, inn, ogrnip, person_id
+- d4943155-f24a-411a-b9b8-0ff9bac21a9c (`d4943155-f24a-411a-b9b8-0ff9bac21a9c`): short_name, full_name, inn, ogrnip, person_id
+- e834b3d9-4d43-4c31-96f9-a5ccfc7c930a (`e834b3d9-4d43-4c31-96f9-a5ccfc7c930a`): short_name, full_name, inn, ogrnip, person_id
+- ec093afb-6faa-4a92-bd80-bbfe1b3c3bdf (`ec093afb-6faa-4a92-bd80-bbfe1b3c3bdf`): short_name, full_name, inn, ogrnip, person_id
+- АВА-ГРУПП ООО (`c096bab5-4a78-4dd4-a58c-393b710908ea`): kpp, ogrn, legal_address, director_person_id
+- АВК ООО (`2ba32378-7f20-41b8-934e-3025efe552f2`): kpp, ogrn, legal_address, director_person_id
+- Агентство недвижимости "АГР" (`0da9879f-825e-4798-b99b-65143d3e6c20`): kpp, ogrn, legal_address, director_person_id
+- АЛЬЯНС (`e80afefe-4825-4a4c-a2ea-3f5e712f814c`): kpp, ogrn, legal_address, director_person_id
+- АЛЬЯНС ООО (`5fbf0afb-0201-4724-a72d-51a287c48832`): kpp, ogrn, legal_address, director_person_id
+- АНДЕГРАУНД МАСТЕР ООО (`c0927a36-f54e-4927-baab-7b8dc1f687ea`): kpp, ogrn, legal_address, director_person_id
+- АО "МАЙ ПРОЕКТ" (`d7a2cbe6-8614-4799-be73-b2d4b23e29df`): kpp, ogrn, legal_address, director_person_id
+- АРКОНТ ГРУПП (`4aa70901-09fd-4f83-8dc1-0819734e1bfc`): kpp, ogrn, legal_address, director_person_id
+- АРТЕЛЬ 29 (`d8d8dd05-843c-421e-a160-917db8c79ebc`): kpp, ogrn, legal_address, director_person_id
+- АРХ ЖБИ ООО (`3625403a-8ce0-44ca-9102-65520abe3bfb`): kpp, ogrn, legal_address, director_person_id
+- Архангельское дорожное управление (`10cd1e07-f75a-4345-9397-dd6f057974cc`): kpp, ogrn, legal_address, director_person_id
+- АРХГОРСТРОЙ ООО СЗ (`245ba027-6ff3-466d-92b8-39cda271a4eb`): kpp, ogrn, legal_address, director_person_id
+- АРХОТДЕЛСТРОЙ ООО (`41457e06-c68a-4942-ae26-bdd9e9ac8523`): kpp, ogrn, legal_address, director_person_id
+- АРХРОС ООО (`b44ac43c-ad02-4abd-a386-229ae2127920`): kpp, ogrn, legal_address, director_person_id
+- АС-Групп (`fa1fd6fd-889b-47d4-ac3c-f3313c21cdb1`): kpp, ogrn, legal_address, director_person_id
+- АСТРЕЯ ООО (`14d66059-87b6-4aea-b984-dee06cedb77d`): kpp, ogrn, legal_address, director_person_id
+- БАРЕНЦТРАНССЕРВИС ООО (`b4990edb-ec53-4ac2-ab9c-6829aff28476`): kpp, ogrn, legal_address, director_person_id
+- Барсегян Эдгар Ваганович (`9cb2dead-a537-462b-8323-e22dcc1882ca`): kpp, ogrn, legal_address, director_person_id
+- БЕЛОМОРЬЕ 2021 ООО (`cb1e7bef-99d7-414a-b1fa-2c462874947a`): kpp, ogrn, legal_address, director_person_id
+- БЕЛЫЙ ДОМ ООО (`ce9d1359-dd07-4714-984e-89444c520b5d`): kpp, ogrn, legal_address, director_person_id
+- Бессерт Андрей Сергеевич (`7d04713a-406d-4b75-a77f-a6b51e7d78f9`): kpp, ogrn, legal_address, director_person_id
+- БКМ СТРОЙ ООО (`f630b6e8-7699-4ecb-b5b8-91f9814c8d9e`): kpp, ogrn, legal_address, director_person_id
+- Богданов Дмитрий Сергеевич (`e48bfb1e-c80f-42ef-94f9-e4a2ffa9796c`): kpp, ogrn, legal_address, director_person_id
+- БОРЕЙ-ИНВЕСТ ООО СЗ (`771d4fea-49fb-428f-99a7-b431a3f059db`): kpp, ogrn, legal_address, director_person_id
+- БУРАН ООО (`18d35802-3665-4676-9e93-a255f74e0e76`): kpp, ogrn, legal_address, director_person_id
+- ВИЛЕГОДСКАЯ ООО ДПМК (`ad4d8e64-3d4f-4605-8e99-3d97572b0c5f`): kpp, ogrn, legal_address, director_person_id
+- ВИОРАЙС ООО (`ebe6a5c8-dd54-4e17-91d3-345369a9a1f6`): kpp, ogrn, legal_address, director_person_id
+- Гаврилова Елена Энгельсовна (`9d0fa6c7-6d04-4ce4-8482-e24a2babb3c2`): kpp, ogrn, legal_address, director_person_id
+- ГАЛАКТИКА ООО СЗ (`8e8a899b-7224-4a82-8c63-dc52fcade071`): kpp, ogrn, legal_address, director_person_id
+- Ганьков Геннадий Николаевич (`4c8ff4e4-4013-4662-8930-539a63f60fa1`): kpp, ogrn, legal_address, director_person_id
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`0a827c01-aac1-40e9-af14-327fa6b3e04a`): inn, kpp, ogrn, legal_address, director_person_id
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`603e9e9e-ae71-48ee-a401-b349f0e36d4b`): inn, kpp, ogrn, legal_address, director_person_id
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`d36edd08-2f63-4f1e-a16a-d6b12dcb7a91`): inn, kpp, ogrn, legal_address, director_person_id
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`dc1be9ff-c4ee-45f2-97b8-b86fa462341c`): inn, kpp, ogrn, legal_address, director_person_id
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`eb39865f-2a52-4b01-928d-52ead739b56a`): inn, kpp, ogrn, legal_address, director_person_id
+- ГАУ АО "УПРАВЛЕНИЕ ГОСУДАРСТВЕННОЙ ЭКСПЕРТИЗЫ" (`efc51020-6588-4d1a-9186-3cd80f498eaf`): inn, kpp, ogrn, legal_address, director_person_id
+- ГК ВОЛМИКС ООО (`287fc458-2bb8-4102-acca-87391fafeead`): kpp, ogrn, legal_address, director_person_id
+- ГК1.63 ООО (`cff9f1f5-9414-45d5-9887-a4b4c5c16b56`): kpp, ogrn, legal_address, director_person_id
+- Гладышева Елизавета Владимировна (`c519efa0-dfc4-451c-8a42-3ad9890c1eb3`): kpp, ogrn, legal_address, director_person_id
+- Голенищев Антон Александрович (`3449327b-37d5-4b83-9124-fa8aab518c6e`): kpp, ogrn, legal_address, director_person_id
+- Горяев Дмитрий Юрьевич (`1cd84a0d-8161-4bb9-988b-bb09311b35c7`): kpp, ogrn, legal_address, director_person_id
+- ДВИНА ЖБИ ООО (`1ac5efdc-8cc7-42dc-bf68-b32735fc07f0`): kpp, ogrn, legal_address, director_person_id
+- ДВИНА-ФИНАНС ООО СЗ (`4e82cc84-556d-497c-9263-57008ff05720`): kpp, ogrn, legal_address, director_person_id
+- ДВИНАНЕРУД ООО (`adec67ff-5a32-4670-ad72-fe7efbd4e814`): kpp, ogrn, legal_address, director_person_id
+- Дельта НН (`6f708352-9e6d-4b8c-b4bd-34cc4168dd01`): kpp, ogrn, legal_address, director_person_id
+- ДЕЛЬТА-СТРОЙ (ООО) СК (`81c2339b-be6a-4725-b98f-ef989970b08d`): kpp, ogrn, legal_address, director_person_id
+- ДЕТСКОЕ ВРЕМЯ СО АНО (`61422af8-d995-45c9-b37f-dac0bd3d5594`): kpp, ogrn, legal_address, director_person_id
+- Джафаров Мирзага Ариф Оглы (`dcccd33c-ce43-4978-aee0-1743d3730936`): kpp, ogrn, legal_address, director_person_id
+- ДС-СТРОЙ ООО (`133838d1-5e13-401e-be54-86f61b694173`): kpp, ogrn, legal_address, director_person_id
+- ДФ Компани (`27c01fb0-7201-4cb7-8700-b1416dc92743`): kpp, ogrn, legal_address, director_person_id
+- ЖИЛОЙ ДОМ НА ЛОГИНОВА ООО (`86f2faab-5c46-4d32-8460-cb15806195b3`): kpp, ogrn, legal_address, director_person_id
+- ЖКС ООО УК (`6c5cef09-88bf-4a14-9cfd-8b1c0f3a5406`): kpp, ogrn, legal_address, director_person_id
+- ЖСК РЕЧНИК-3 ТСЖ (`f4011dc3-ee15-4218-970f-666f7a33e938`): kpp, ogrn, legal_address, director_person_id
+- Замятина Лариса Анатольевна (`c9dfd232-d49c-47cb-be6c-d5f7f4a382f8`): kpp, ogrn, legal_address, director_person_id
+- ЗАО "АКС" (`c4aa24cc-4bf0-451f-87e1-9fa776cf956a`): kpp, ogrn, legal_address, director_person_id
+- ИВАПЕР ООО (`5ee9d3e6-755b-45c7-93ea-6e1219c3edff`): kpp, ogrn, legal_address, director_person_id
+- ИК Теплогазстрой ООО (`c8ab8265-1b44-4bfb-8d50-7bd1641ceb15`): kpp, ogrn, legal_address, director_person_id
+- Индивидуальный предприниматель Чегаева Евгения Павловна (`5454c563-be48-4022-830e-a1f13a979c96`): kpp, ogrn, legal_address, director_person_id
+- Индивидуальный предприниматель Шапин Сергей Ананьевич (`c725f922-4d26-4366-8631-60f308721d6f`): kpp, ogrn, legal_address, director_person_id
+- ИНЖСТРОЙ ООО (`d5675771-68bc-433e-a2e7-d8dab46824f2`): kpp, ogrn, legal_address, director_person_id
+- ИП Абдувохидов Алишер Рахмаджонзода (`ae58bcaa-d8a7-4ee6-9f29-0a7cc87784fe`): kpp, ogrn, legal_address, director_person_id
+- ИП Аношин Сергей Алексеевич (`8213a989-e42c-423c-b0a5-558f264a1303`): kpp, ogrn, legal_address, director_person_id
+- ИП Бегаль Павел Васильевич (`f3c45a81-23e2-4a64-b34a-e0c932849fe5`): kpp, ogrn, legal_address, director_person_id
+- ИП Березюк Дмитрий Романович (`44541574-50cc-4471-89f1-166d2790d8ca`): kpp, ogrn, legal_address, director_person_id
+- ИП Брагин Антон Павлович (`17d13669-0202-4146-bf33-7cf42be85d7d`): kpp, ogrn, legal_address, director_person_id
+- ИП Геращенко Александр Викторович (`782d14a2-c434-4ab0-a109-a2a9426b30c6`): kpp, ogrn, legal_address, director_person_id
+- ИП Гирин Владислав Викторович (`3fd76a4b-5a6e-4d73-8ecc-ebde7a035719`): kpp, ogrn, legal_address, director_person_id
+- ИП Едемский Сергей Александрович (`bbdca5e9-e7e7-4e39-a336-c9b229245d83`): kpp, ogrn, legal_address, director_person_id
+- ИП ИВАНОВ ВАЛЕНТИН ВАЛЕРЬЕВИЧ (`7ee14362-6ece-4854-8d9a-f3790a9e7e3a`): kpp, ogrn, legal_address, director_person_id
+- ИП Киселев Павел Сергеевич (`7e503dc4-ff42-4555-a1ae-8660c0b99cc7`): kpp, ogrn, legal_address, director_person_id
+- ИП Кротов Александр Васильевич (`708d08e4-e393-44c0-b965-0367de402723`): kpp, ogrn, legal_address, director_person_id
+- ИП Некрасов Андрей Васильевич (`1ed65d6e-d227-4ac4-af17-b1510a9ce53b`): kpp, ogrn, legal_address, director_person_id
+- ИП Новиков Ю.В. (`d62eb816-0c31-41d3-bf13-167c82068952`): kpp, ogrn, legal_address, director_person_id
+- ИП Опякин Дмитрий Сергеевич (`a53cfa70-9de1-4671-81fe-bf267ee2b29f`): kpp, ogrn, legal_address, director_person_id
+- ИП Панов Александр Михайлович (`affbb50c-2d89-4690-8cdf-287ff38b30f0`): kpp, ogrn, legal_address, director_person_id
+- ИП ПАРЫГИН НИКИТА АНДРЕЕВИЧ (`603eca8c-684e-46a9-813c-6f3d67bac004`): kpp, ogrn, legal_address, director_person_id
+- ИП Перервус Егор Сергеевич (`fa98a32f-a8b9-4871-b302-b7cb9bf7d76c`): kpp, ogrn, legal_address, director_person_id
+- ИП Попов Алексей Александрович (`61132878-a25a-4672-8e35-e9b557ea48eb`): kpp, ogrn, legal_address, director_person_id
+- ИП Рожкова Кристина Нойевна (`f050c67c-28fc-4006-812f-cf8296c9e35b`): kpp, ogrn, legal_address, director_person_id
+- ИП Роздухов Максим Евгеньевич (`be4fbd2d-d1cd-4c79-b651-0636de85317f`): inn, ogrnip, person_id
+- ИП Шухтин Альберт Григорьевич (`f98150b6-6151-4742-aad4-652e00d30fc2`): kpp, ogrn, legal_address, director_person_id
+- Калина (`477d3d06-b656-4b9b-a925-54c0288f7097`): kpp, ogrn, legal_address, director_person_id
+- КАРС СЕРВИС ООО (`35aff411-2198-4d56-a5be-807f50ddab78`): kpp, ogrn, legal_address, director_person_id
+- КАФЕ СЕРВИС ООО (`d01cb298-6669-4b47-99c0-a2e0378d1f0c`): kpp, ogrn, legal_address, director_person_id
+- КИРШИН ООО (`4a08a2ad-fa43-4663-b093-2582beeafa32`): kpp, ogrn, legal_address, director_person_id
+- Колесова Людмила Васильевна (`6fd06c56-3eee-4d50-8214-2a52c006ba13`): kpp, ogrn, legal_address, director_person_id
+- КОМПЛЕКСНОЕ РАЗВИТИЕ ООО (`e17b3725-ffaa-4584-8a1f-1a813af5c5ab`): kpp, ogrn, legal_address, director_person_id
+- КОМПЛЕКТ СЕРВИС ООО (`ca7119d7-3db2-4b65-bceb-7648e0ebc3fb`): kpp, ogrn, legal_address, director_person_id
+- КОНДРАТОВСКОЕ ООО (`d07bcfd4-04ab-4aa1-b53b-786e5701854f`): kpp, ogrn, legal_address, director_person_id
+- КОРАБЕЛ ООО (`5c15fd98-a590-4e8f-b4c7-7d7cab4b413e`): kpp, ogrn, legal_address, director_person_id
+- Кораблев Юрий Владимирович (`72ec79b3-69ff-4c3f-933e-a9e79402b47f`): kpp, ogrn, legal_address, director_person_id
+- КРОКС (`a821913a-1764-4357-9f47-fcb777bd71c9`): kpp, ogrn, legal_address, director_person_id
+- Кузнецова Ирина Анатольевна (`b34c9abd-0eec-47df-82e8-264e8d6b1452`): kpp, ogrn, legal_address, director_person_id
+- Кузьмичев Артем Александрович (`bb801c8e-8758-42e5-bee3-0844e6edc461`): kpp, ogrn, legal_address, director_person_id
+- Кутузов Евгений Геннадьевич (`5868b57c-9287-422e-942b-5aba53c5ae00`): kpp, ogrn, legal_address, director_person_id
+- ЛДЦ МИБС - АРХАНГЕЛЬСК ООО (`c2c7f03b-b7c0-44b6-88b3-2e23cb1801d2`): kpp, ogrn, legal_address, director_person_id
+- ЛИОКОМ-СТРОЙ ООО (`2a10c8a0-71e8-49c4-8935-e7d2fdb0b311`): kpp, ogrn, legal_address, director_person_id
+- ЛОГИСТИКСТРОЙСЕРВИС ООО (`bfcd078e-27ad-4459-a661-93de9b207259`): kpp, ogrn, legal_address, director_person_id
+- Макеев Андрей Алексеевич (`3154c70e-ff71-41dd-8108-e187c482d72f`): kpp, ogrn, legal_address, director_person_id
+- МАСТЕР - ВЕНТ ООО (`0179bc01-dca1-43c8-bd4c-88449159d875`): kpp, ogrn, legal_address, director_person_id
+- Машарипова Ирина Николаевна (`b5510f90-9abe-4564-ac92-a6f223f1a05a`): kpp, ogrn, legal_address, director_person_id
+- МБУ ДО СШ ИСКРА (`774c7b82-bd9e-40ac-ad56-eb139ae4169f`): kpp, ogrn, legal_address, director_person_id
+- МЕБЕЛЬ ГРАД ООО (`4ade9c63-f0da-484f-b825-00321f831942`): kpp, ogrn, legal_address, director_person_id
+- МЕТАЛЛ ТРЕЙДИНГ ООО (`37629ced-d2ed-461c-8ff0-8150edea2b81`): kpp, ogrn, legal_address, director_person_id
+- МИ ФНС России по управлению долгом (`cbc50629-aaa6-4049-9e66-d82e8c6dc99c`): ogrn, legal_address
+- МИ ФНС России по управлению долгом (`ea74e046-8239-481e-a771-edcd90339f8e`): ogrn, legal_address
+- МОДУЛЬ ДРЕВ ООО (`3ac92d52-2f1f-4065-b0d1-3895d5fc0347`): kpp, ogrn, legal_address, director_person_id
+- МОСАВТОШИНА ООО (`bc18e887-950e-4492-9903-225f1060b2f1`): kpp, ogrn, legal_address, director_person_id
+- МОСКОВСКИЙ-47 ТСЖ (`e694c045-6790-4818-b466-e6b86d88c74e`): kpp, ogrn, legal_address, director_person_id
+- МТМ АРХАНГЕЛЬСК ООО (`4c540cb9-29c0-4bef-9458-7b88c03b3b92`): kpp, ogrn, legal_address, director_person_id
+- МУП «Локомотив» Северодвинска (`d63dd6b2-fd78-44e2-9a8c-e4b20768c840`): kpp, ogrn, legal_address, director_person_id
+- МФ АРХАНГЕЛЬСК ООО (`bddc7854-3035-4981-b316-3b6ee8302620`): kpp, ogrn, legal_address, director_person_id
+- НА ВОСКРЕСЕНСКОЙ ТСЖ (`edc576f7-9537-4296-83a0-a7db02d86b48`): kpp, ogrn, legal_address, director_person_id
+- НОВЫЙ ВЕК ООО (`49d3b16e-3f79-47d1-90c6-7170e5ee2262`): kpp, ogrn, legal_address, director_person_id
+- НОРДПРОЕКТ ООО (`3278805b-21f5-443c-81df-6d168e5c62ee`): kpp, ogrn, legal_address, director_person_id
+- Общество с ограниченной ответственностью "ПРОМГЕОСТРОЙ" (`7924433c-956f-4186-b3e1-4a336d10af55`): kpp, ogrn, legal_address, director_person_id
+- Общество с ограниченной ответственностью "ХОРС" (`a4e87caa-28ec-4e87-840d-ad89ba0a1714`): kpp, ogrn, legal_address, director_person_id
+- ОЗОН (`6435a3ca-8417-4cec-bb1d-db45de56852b`): short_name, inn, kpp, ogrn, legal_address
+- ОЛИМП-ИНВЕСТ ООО (`02830568-1876-4747-8709-730340d0ba74`): kpp, ogrn, legal_address, director_person_id
+- ОЛКОН АО (`96a39117-9023-4b18-98f9-20b1befba202`): kpp, ogrn, legal_address, director_person_id
+- ОМЕГА СТРОЙ ООО СЗ (`86515cfc-da73-40f6-ad41-bedff4d0d15b`): kpp, ogrn, legal_address, director_person_id
+- ОН-ЛАЙН ООО СЗ (`27159203-bd1d-4fbb-b06c-cf7506802de1`): kpp, ogrn, legal_address, director_person_id
+- ООО "Вектор" (`3ac9ded4-3345-4593-917f-f340d8e413d9`): kpp, ogrn, legal_address, director_person_id
+- ООО "Вояж Транс Сервис" (`1676bddf-1aa4-4bc9-ac89-95cc93104481`): kpp, ogrn, legal_address, director_person_id
+- ООО "Гидрострой" (`ac24935b-a7cc-4086-95eb-f625636ad994`): kpp, ogrn, legal_address, director_person_id
+- ООО "К-Строй" (`6c39279d-02e9-4c97-9c65-a70eb6db65d9`): kpp, ogrn, legal_address, director_person_id
+- ООО "МЕГАПОЛИС" (`cd42a2fb-281d-41f1-af90-b44b8fab1128`): kpp, ogrn, legal_address, director_person_id
+- ООО "МОСТ" (`f9409efc-4dfa-4cc5-8148-f40d7e8f7fba`): kpp, ogrn, legal_address, director_person_id
+- ООО "НПО Гидро-автоматика" (`fb9a5d08-ddab-4e4d-afc7-dd1236d16737`): kpp, ogrn, legal_address, director_person_id
+- ООО "ПРОММОНТАЖ"  (`341a7c2c-0435-41d3-a807-26d8ba30c67f`): kpp, ogrn, legal_address, director_person_id
+- ООО "РК-ИНВЕСТ ПЛЮС" (`b07a2dba-c6be-4631-990b-c4831f9675ef`): kpp, ogrn, legal_address, director_person_id
+- ООО "СЕВСТРОЙТОРГ" (`8c76274a-9f81-4b2f-bb6b-91e618ec87aa`): inn, kpp, ogrn, legal_address, director_person_id
+- ООО "СЗ"ЭкоСтройТранс" (`524b2c7c-1443-48aa-af74-e56506221792`): kpp, ogrn, legal_address, director_person_id
+- ООО "СИСТЕМА ПБО" (`296c4ec1-599b-4a1d-aea1-996711da9e19`): inn, kpp, ogrn, legal_address, director_person_id
+- ООО "СИСТЕМА ПБО" (`2c17271c-b4e8-4314-b906-5e19000c1f0e`): inn, kpp, ogrn, legal_address, director_person_id
+- ООО "Современный завод строительных материалов" (`5384506b-d1c2-4bb1-9e36-29db9afa27b9`): kpp, ogrn, legal_address, director_person_id
+- ООО "Специализированный застройщик "ИНТЕР-ТЕП" (`5bf34fc2-1aec-4ee5-ad94-ca13bffa8ff0`): kpp, ogrn, legal_address, director_person_id
+- ООО "СПЕЦЭНЕРГО" (`581783ee-7acc-4f49-8ac5-db1e382cab66`): kpp, ogrn, legal_address, director_person_id
+- ООО "Строй-Эксперт" (`e2eedbbc-dccb-4c18-a74f-d8135b9a9f02`): kpp, ogrn, legal_address, director_person_id
+- ООО "СтройТех" (`fbf95fd3-1f8c-4c46-bce0-d26de428676e`): kpp, ogrn, legal_address, director_person_id
+- ООО "ЭБИС ПЛЮС" (`351b7420-acdc-47c1-a61e-73147ee45a74`): kpp, ogrn, legal_address, director_person_id
+- ООО 'МИРТЕЛЕКОМ' (`9dc10d50-86c9-4448-9f21-2f0cd5373311`): kpp, ogrn, legal_address, director_person_id
+- ООО «Безопасность комплекс» (`8ecc6765-b949-43fa-b7ec-9fd6e3b82b6a`): kpp, ogrn, legal_address, director_person_id
+- ООО «Группа Компаний «Призма» (`a1296a6c-5c2f-40b5-9f61-66d4c4668ae4`): kpp, ogrn, legal_address, director_person_id
+- ООО «Инженерные технологии» (`e3873aec-007a-4b39-b823-beb2e478f40a`): kpp, ogrn, legal_address, director_person_id
+- ООО «Инженерный центр Бастион» (`5e0abf5e-4313-45db-a272-20ed7b71e57a`): kpp, ogrn, legal_address, director_person_id
+- ООО «МЕГАМОЛСТРОЙ» (`72c63db1-ba9e-42ce-b883-be26919c4b49`): kpp, ogrn, legal_address, director_person_id
+- ООО «МегСтрой» (`a23b1b4b-ec24-4323-9541-2e6832508573`): kpp, ogrn, legal_address, director_person_id
+- ООО «НОВАЦИЯ» (`db107c34-cc50-4375-a461-0e3bf5df238f`): kpp, ogrn, legal_address, director_person_id
+- ООО «Регион-Инвест» (`093705e4-b68c-4ef6-949b-617d9e0dc52c`): kpp, ogrn, legal_address, director_person_id
+- ООО «СТК» (`f411c83b-f27a-463c-bc37-ed22c19acde7`): kpp, ogrn, legal_address, director_person_id
+- ООО «СтройГарант» (`f06674da-1e96-473c-824c-68315e01fc7d`): kpp, ogrn, legal_address, director_person_id
+- ООО «ТЕЙК ЭВЕЙ» (`612e422c-21bd-4ba7-a49b-3b453bb08d5a`): kpp, ogrn, legal_address, director_person_id
+- ООО «ТМС-Строй» (`7c8cf275-38fd-4054-bc60-ac71bd9565c3`): kpp, ogrn, legal_address, director_person_id
+- ООО «Торговый центр «Вертикаль» (`8fa4a36e-bd61-44df-9ad8-0953ac10c039`): kpp, ogrn, legal_address, director_person_id
+- ООО СЗ "ГАЛАКТИКА" (`45d14651-f713-4d2e-bcb3-76953f25da3f`): inn, kpp, ogrn, legal_address, director_person_id
+- ООО СЗ "ГАЛАКТИКА" (`b16d6b0b-faa7-469c-ba9e-8804975da465`): inn, kpp, ogrn, legal_address, director_person_id
+- ООО СЗ "ГАЛАКТИКА" (`b57405a4-b8ce-4821-8ef8-f831990a31c9`): inn, kpp, ogrn, legal_address, director_person_id
+- ООО СЗ "ДВИНА-ФИНАНС" (`4f74f2e4-3938-4e71-b9ae-31516e9b0064`): inn, kpp, ogrn, legal_address, director_person_id
+- ООО СЗ "ДВИНА-ФИНАНС" (`8d8805cd-9fb4-4844-9bec-8be46690dc9f`): inn, kpp, ogrn, legal_address, director_person_id
+- ООО СЗ "ДВИНА-ФИНАНС" (`c3469814-93f2-4576-a858-5c970f5c2cb5`): inn, kpp, ogrn, legal_address, director_person_id
+- ООО СЗ "ДВИНА-ФИНАНС" (`c54975de-a3fc-47a8-9799-c4a7a0eca3c6`): inn, kpp, ogrn, legal_address, director_person_id
+- ООО СЗ "Жилстрой" (`0b8a05fb-a75e-4fe1-bdc7-2e42b4ad5b15`): kpp, ogrn, legal_address, director_person_id
+- ООО СЗ «НОРД-ИНВЕСТ» (`63fc37e3-fa1b-42c1-92e3-8bc669843fc9`): kpp, ogrn, legal_address, director_person_id
+- ООО СПЕЦИАЛИЗИРОВАННЫЙ ЗАСТРОЙЩИК "ПАРУС-М" (`aaef129f-8b1a-4f9c-b016-e4627633c462`): kpp, ogrn, legal_address, director_person_id
+- ООО Строительная компания «РОССОЛЮКС» (`dd3916bc-0970-419b-b77f-0fd11a68d50b`): kpp, ogrn, legal_address, director_person_id
+- Опарин Юрий Алексеевич (`2b223aa9-f077-4002-8fd2-b49dafe6c6ce`): kpp, ogrn, legal_address, director_person_id
+- ОРИОН ООО СЗ (`126a7526-2237-49e0-946b-536feeee746a`): kpp, ogrn, legal_address, director_person_id
+- ОСНОВА ООО (`d98f04ed-4ffa-4e68-a05f-ac068077511b`): kpp, ogrn, legal_address, director_person_id
+- ПАРАМЕТР ООО (`7b5d262d-a471-4c04-9e68-957d62b06d2a`): kpp, ogrn, legal_address, director_person_id
+- ПАРАМЕТРМ ООО (`45a03879-a133-4624-91f4-29d8f93d5d38`): kpp, ogrn, legal_address, director_person_id
+- ПАРТНЁР ООО (`9e7f8c05-4847-4b73-8b1d-95ace20285d2`): kpp, ogrn, legal_address, director_person_id
+- Песьяков Игорь Андреевич (`6d9afad4-a739-4f8e-9eb4-b7209c886323`): kpp, ogrn, legal_address, director_person_id
+- ПИТТОР ООО (`fafe4fff-bcce-4291-9b2a-af6b16324b29`): kpp, ogrn, legal_address, director_person_id
+- Пищухина Елена Николаевна (`e690c3df-8b83-4761-87c0-7873c374ce7e`): kpp, ogrn, legal_address, director_person_id
+- ПКФ СИВАШ ООО (`aef06b58-6469-4d5f-878e-05e5b3c610b2`): kpp, ogrn, legal_address, director_person_id
+- ПЛАТИНУМ ООО (`24352afa-e59c-47e5-b5e5-be8a2347d51d`): kpp, ogrn, legal_address, director_person_id
+- ПОБЕДА ООО СЗ (`fc25a05b-5872-4dec-a65f-1ff0a8366bf8`): kpp, ogrn, legal_address, director_person_id
+- Погодин Антон Павлович (`4f767058-0e80-40b6-ae53-4a507422715f`): kpp, ogrn, legal_address, director_person_id
+- ПОМОРДОРСТРОЙ ООО (`93712a1d-45ba-438b-8bc3-a543e388e674`): kpp, ogrn, legal_address, director_person_id
+- ПОМОРКОМ ООО (`ca745a28-fda8-4452-9ab4-a6b95fad8290`): kpp, ogrn, legal_address, director_person_id
+- ПОМОРСКИЙ ООО СЗ (`b56e9d85-a503-4273-89c9-8e40654ebb3e`): kpp, ogrn, legal_address, director_person_id
+- ПРИМОРСКИЙ АО (`c7bcbe1e-47f8-447a-ad4f-511ef98f9b0a`): kpp, ogrn, legal_address, director_person_id
+- ПРИМОРСКИЙ ПЛЮС ООО СЗ (`828bd101-3f92-4682-93ba-6fc3cca7adf2`): kpp, ogrn, legal_address, director_person_id
+- Присяжнюк Виктор Юрьевич (`363a3b32-df8b-40b9-b1b9-162b1a2103a2`): kpp, ogrn, legal_address, director_person_id
+- ПРОМЫШЛЕННЫЕ ТЕХНОЛОГИИ ООО (`b3b4e8ad-51a2-4890-af32-5967f3abbbe1`): kpp, ogrn, legal_address, director_person_id
+- ПРОМЫШЛЕННЫЙ АЛЬЯНС ООО ПКФ (`0bdaf5bf-e2fb-4c39-b328-9a29303e9555`): kpp, ogrn, legal_address, director_person_id
+- ПРОФИ-М ООО (`68549b34-0948-4d56-9f30-681194685cba`): kpp, ogrn, legal_address, director_person_id
+- ПРОФМАКС ООО (`1b13f2be-9f82-4849-9d99-983aab7c04c4`): kpp, ogrn, legal_address, director_person_id
+- ПСВ ООО (`79a69d9b-9adb-4def-b9ff-f8c2b6f1374d`): kpp, ogrn, legal_address, director_person_id
+- ПСК «РЕСУРС» (`24783613-3096-4206-b777-b4f3a7bd4030`): kpp, ogrn, legal_address, director_person_id
+- ПСК СТРОЙПАРК ООО (`66df4b87-3c66-4624-890b-a70b07c59fd9`): kpp, ogrn, legal_address, director_person_id
+- Р-ПРОЕКТ ООО (`83adeeec-6e50-4b2e-8b83-ae9225032119`): kpp, ogrn, legal_address, director_person_id
+- Ремонтная компания - СтройКомплекс (`d1f92f79-10de-496f-a95f-36e0c72aeb9d`): kpp, ogrn, legal_address, director_person_id
+- РИК-КОМ ООО (`87743593-1720-4248-8a1a-ed59a041ef17`): kpp, ogrn, legal_address, director_person_id
+- РИТЕЙЛ ООО (`89b434a4-783b-4a8c-b640-bcc5be580a70`): kpp, ogrn, legal_address, director_person_id
+- РСВ ООО (`54128e7c-0341-4609-a23c-e9d72337e2a2`): kpp, ogrn, legal_address, director_person_id
+- РСК МАСТЕРГРАД ООО (`2da30ab4-3f1c-4e02-9927-615c970e038a`): kpp, ogrn, legal_address, director_person_id
+- РУБЕЖ ООО (`d4115d43-d394-4340-b498-7e71b113b446`): kpp, ogrn, legal_address, director_person_id
+- СБТ ООО (`bc99c65b-e3a7-4e4e-b46a-8e766142d932`): kpp, ogrn, legal_address, director_person_id
+- СВЕТИЧ ТСЖ (`95790b5d-5f3b-4387-9f2d-4c3b953e0b7a`): kpp, ogrn, legal_address, director_person_id
+- СЕВЕР ООО (`92665ebd-95f3-436f-8dc5-a8638bf05687`): kpp, ogrn, legal_address, director_person_id
+- СЕВЕРНАЯ УСАДЬБА ООО (`8a7d058f-eca9-435b-a964-baf75a6df54d`): kpp, ogrn, legal_address, director_person_id
+- Северный торговый центр (`10238c2a-bea3-43aa-8a2e-3557bbe37948`): kpp, ogrn, legal_address, director_person_id
+- Северстрой (`5ff94fb5-ffa2-4c79-91ba-61bac262c42f`): kpp, ogrn, legal_address, director_person_id
+- СЕМЕНЕЦ ИГОРЬ СЕРГЕЕВИЧ (ИП) (`f6165939-ada4-49e8-8bac-1aac032e3d74`): kpp, ogrn, legal_address, director_person_id
+- Семенец Константин Викторович (`f3a68a68-1b9d-485b-afea-eb47d62b5386`): kpp, ogrn, legal_address, director_person_id
+- СЗ А6440 ООО (`4e7fce88-3b28-4739-881a-4eadb5a0ba7b`): kpp, ogrn, legal_address, director_person_id
+- СЗ АРКТИКИНВЕСТРЕСУРС, ООО СЗ АИР ООО (`a60e23a4-1f88-4107-8610-cd769067da80`): kpp, ogrn, legal_address, director_person_id
+- СЗ ИМПЕРИЯ ООО (`9c03915b-7f73-4a8a-8bd5-41623c39e79b`): kpp, ogrn, legal_address, director_person_id
+- СЗ СЕВЕРНОЕ СИЯНИЕ ООО (`099ba7a6-9da6-41e4-93eb-2a263d2cb7d9`): kpp, ogrn, legal_address, director_person_id
+- СЗ ТВОЙ ДОМ ООО (`1841c9c8-f059-4a40-a12e-2f6d31d384a3`): kpp, ogrn, legal_address, director_person_id
+- СЗПРОФСТРОЙ ООО (`5badddca-23ed-4721-8195-619e5f2bd75c`): kpp, ogrn, legal_address, director_person_id
+- Симакова Наталья Сергеевна (`e3c2abef-8d58-4a3c-bd69-e54cd5f759ef`): kpp, ogrn, legal_address, director_person_id
+- Синицкий Сергей Николаевич (`1c760c37-275d-40d8-adde-02d71135d067`): kpp, ogrn, legal_address, director_person_id
+- СК КРОНЕКС ООО (`84323cd4-cf8a-47ca-ad72-5299b7a4c4cb`): kpp, ogrn, legal_address, director_person_id
+- СК ПЕТРОСТРОЙ ООО (`9c2aa00c-c050-4ce9-9f55-92ddaf0a1336`): kpp, ogrn, legal_address, director_person_id
+- СК-29 ООО (`1b02f389-4c43-4d46-92f2-d13b1599d0b1`): kpp, ogrn, legal_address, director_person_id
+- СКАТ (`471a78d2-9a45-463f-95cc-3eabc5cf756a`): kpp, ogrn, legal_address, director_person_id
+- СКОН ООО (`5ff9bcdf-ea38-4c48-86bf-2801240737ba`): kpp, ogrn, legal_address, director_person_id
+- СМП ООО (`1f932ce7-28ce-4dd4-a30b-8fff89bbb77b`): kpp, ogrn, legal_address, director_person_id
+- СМТ № 5 - ФИЛИАЛ АО РЖДСТРОЙ (`e8ed63b6-5cc6-4d19-9ffc-76bc4475287b`): kpp, ogrn, legal_address, director_person_id
+- Снигирева Елена Вячеславовна (`e09d1773-5577-4961-a9e6-72da33c48544`): kpp, ogrn, legal_address, director_person_id
+- СОЛОМБАЛА МОЛЛ АО (`a216118e-b522-4460-8d43-871b652ba5a1`): kpp, ogrn, legal_address, director_person_id
+- СПАСАТЕЛЬ ООО (`e515a97f-89c8-4ca7-8772-4f48a29482e8`): kpp, ogrn, legal_address, director_person_id
+- СПЕЦИАЛИЗИРОВАННЫЙ ЗАСТРОЙЩИК АГЕНТСТВО АГР, ООО СЗ АГЕНТСТВО АГР ООО (`e20c569e-b267-4d6a-bb95-5b0aec8c8c97`): kpp, ogrn, legal_address, director_person_id
+- СПЕЦИАЛИЗИРОВАННЫЙ ЗАСТРОЙЩИК БОЛЬШОЙ ГОРОД ООО (`a3198465-2dd5-4e61-8646-a9560bba0f01`): kpp, ogrn, legal_address, director_person_id
+- СПЕЦИАЛИЗИРОВАННЫЙ ЗАСТРОЙЩИК ИНТЕХ ООО (`bd71e5ad-663e-4d9c-8c15-13a53d8f55ec`): kpp, ogrn, legal_address, director_person_id
+- СПЕЦИАЛИСТ ООО (`0587c33c-e7e0-4d01-85d8-c53485162d49`): kpp, ogrn, legal_address, director_person_id
+- СПЕЦМАШ ООО (`7c1c0072-d0ca-4ccc-9e8d-548d221fed8e`): kpp, ogrn, legal_address, director_person_id
+- СПЕЦСТРОЙ ООО (`3001befd-6030-4652-a9b3-3bf0d3f96766`): kpp, ogrn, legal_address, director_person_id
+- СПК-Мост (`ce6ef826-dc9a-4500-a7e9-508949d02b53`): kpp, ogrn, legal_address, director_person_id
+- ССР СОЮЗ (`07f68acc-0653-472b-97ad-19f4e4b6ecec`): kpp, ogrn, legal_address, director_person_id
+- СТРОИТЕЛЬНАЯ КОМПАНИЯ ДОМ С УМОМ ООО (`7f163589-eac4-4520-bcc4-547d3ff8642e`): kpp, ogrn, legal_address, director_person_id
+- Строительно-монтажное управление № 19 г. Северодвинска (`6d2eea25-72dd-4eee-a58d-d243ac607684`): kpp, ogrn, legal_address, director_person_id
+- СТРОИТЕЛЬНЫЕ ТЕХНОЛОГИИ ООО (`9278b9ce-53d8-4d54-bd8c-7a967fc04354`): kpp, ogrn, legal_address, director_person_id
+- Строй Фаза (`f291b93a-d76f-4ebf-881f-1afa283c6d31`): kpp, ogrn, legal_address, director_person_id
+- Строй-Комфорт (`3ac478ca-71af-4ce2-989b-117eaa96e11e`): kpp, ogrn, legal_address, director_person_id
+- СТРОЙТЕХГАРАНТ ООО (`b5738b49-f99d-46ba-85f5-f3ead495e3e5`): kpp, ogrn, legal_address, director_person_id
+- СТС-78 ООО (`d8f93c80-423b-4891-884b-af60cbcd6c55`): kpp, ogrn, legal_address, director_person_id
+- ТехноСерв АС (`be88fd22-a7b7-4064-aad7-ba4cc127802d`): kpp, ogrn, legal_address, director_person_id
+- УК АРХБЕРЕГ ООО (`7465dbf0-c9bc-4251-83f8-18b6a6085ecd`): kpp, ogrn, legal_address, director_person_id
+- УК ЗАРЕЧНАЯ ООО (`9a5b62f2-2811-4e19-bd4c-85f6d22a1cec`): kpp, ogrn, legal_address, director_person_id
+- УК ОКРАИНА ООО (`ff5eb028-525b-44a5-8eb4-e65ced320646`): kpp, ogrn, legal_address, director_person_id
+- УК УСАДЬБА ООО (`504cf8a8-bfff-41d4-b376-560ae4c3d44c`): kpp, ogrn, legal_address, director_person_id
+- УФК по Архангельской области (ОСП по Ломоносовскому округу города Архангельска УФССП России по Архангельской области д/с05241022070) (`815895b9-b188-4a90-829a-5fe1bc1261d3`): kpp, ogrn, legal_address, director_person_id
+- Ф-РОСТ ООО (`7efbf837-06b4-46aa-a662-dbbe490a357c`): kpp, ogrn, legal_address, director_person_id
+- ФАС-КО ООО (`77616c8e-ca5d-4852-884d-8adce0f51a4c`): kpp, ogrn, legal_address, director_person_id
+- ФАСАДНЫЕ СИСТЕМЫ ООО (`4dac29e3-56f4-400e-8852-dae12cb15ca9`): kpp, ogrn, legal_address, director_person_id
+- ФГБУЗ ЦМСЧ № 58 ФМБА РОССИИ (`7d5a320b-bc6c-4472-afb4-7292154a1f1d`): kpp, ogrn, legal_address, director_person_id
+- ФЕНЕСТРА ООО (`9abab5a6-22de-4a2f-8982-d5736e78c741`): kpp, ogrn, legal_address, director_person_id
+- ФИДЕЛЬ ООО (`e729082d-b92d-472e-a1da-b2803a1a0389`): kpp, ogrn, legal_address, director_person_id
+- Фирма АТМ (`87560727-8e63-4de8-9fc6-3eba1172e526`): kpp, ogrn, legal_address, director_person_id
+- ФИШКА ООО (`9de95b9d-3c3a-47dc-aa2e-4dc449c6bbc0`): kpp, ogrn, legal_address, director_person_id
+- ФКУ БМТИВС УФСИН РОССИИ ПО АРХАНГЕЛЬСКОЙ ОБЛАСТИ (`3dac8c97-b850-43ce-a3e5-1240133ead2d`): kpp, ogrn, legal_address, director_person_id
+- ФОРЕСТ ХОУМ ООО (`59043ff0-6281-421d-aa40-0357685e2d49`): kpp, ogrn, legal_address, director_person_id
+- ФОРТУНА ООО (`fbe91cd2-3e21-43ce-a3da-34c3ee502c88`): kpp, ogrn, legal_address, director_person_id
+- Хайруллин Роман Ренатович (`09686e3b-ea28-4858-89ca-65bb9afda3ba`): kpp, ogrn, legal_address, director_person_id
+- ХАРАСАВЭЙ ЛОГИСТИК ООО (`ef2f54a5-185f-4a50-85be-bede9760bf53`): kpp, ogrn, legal_address, director_person_id
+- ЦАРЕНКО НИКОЛАЙ ИЛЬИЧ (`bcee4d59-055c-49f4-a001-e3df90404848`): kpp, ogrn, legal_address, director_person_id
+- ЦЫВАРЕВ ВАДИМ АЛЕКСАНДРОВИЧ (`92829979-26d7-428e-81d7-fb99877f651d`): kpp, ogrn, legal_address, director_person_id
+- ШЕКСНА ООО (`53dcb1a9-bc9e-4b1a-b5dc-9c3da9f5d3f6`): kpp, ogrn, legal_address, director_person_id
+- ЭКОПРОМ ООО (`cb8306bf-1b95-49a9-aa62-021c9d769130`): kpp, ogrn, legal_address, director_person_id
+- ЭНЕРГОСТРОЙКОМПЛЕКТ ООО (`e8da0628-2540-4de1-ae09-2fbdd72c6efc`): kpp, ogrn, legal_address, director_person_id
+- ЭНЕРГОТЕХ ООО (`ad7f5e4f-b9ab-4c16-b7f9-7eac4335ec8e`): kpp, ogrn, legal_address, director_person_id

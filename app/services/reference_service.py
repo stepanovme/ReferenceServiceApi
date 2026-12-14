@@ -14,6 +14,7 @@ UPLOADS_DIR = Path(__file__).resolve().parent.parent.parent / "uploads"
 LOGOS_DIR = UPLOADS_DIR / "logos"
 OBJECT_MEDIA_DIR = UPLOADS_DIR / "object_media"
 
+from app.services.counterparty_quality import counterparty_quality
 from app.models.counterparty_check import CounterpartyCheckDB
 from app.models.reference import (
     BankAccountDB,
@@ -624,6 +625,7 @@ class ReferenceService:
             query = query.filter(CounterpartyDB.is_internal == is_internal)
         counterparties = query.all()
         risk_by_id = self._latest_risk([cp.id for cp in counterparties])
+        quality_by_id = counterparty_quality(self.db) if counterparties else {}
         inn_by_id: dict[str, str | None] = {}
         if counterparties:
             ids = [cp.id for cp in counterparties]
@@ -639,6 +641,7 @@ class ReferenceService:
         return [
             {
                 "id": cp.id,
+                **quality_by_id[cp.id],
                 "type": cp.type,
                 "short_name": cp.short_name,
                 "full_name": cp.full_name,
@@ -1024,9 +1027,11 @@ class ReferenceService:
             .distinct()
             .all()
         )
+        quality_by_id = counterparty_quality(self.db) if counterparties else {}
         return [
             {
                 "id": cp.id,
+                **quality_by_id[cp.id],
                 "type": cp.type,
                 "short_name": cp.short_name,
                 "full_name": cp.full_name,
@@ -1116,6 +1121,7 @@ class ReferenceService:
         if not counterparties:
             return []
 
+        quality_by_id = counterparty_quality(self.db, counterparties)
         counterparty_ids = [cp.id for cp in counterparties]
         risk_by_id = self._latest_risk(counterparty_ids)
 
@@ -1228,6 +1234,8 @@ class ReferenceService:
 
             result.append(
                 {
+                    "id": cp.id,
+                    **quality_by_id[cp.id],
                     "short_name": cp.short_name,
                     "full_name": cp.full_name,
                     "opf": opf,
