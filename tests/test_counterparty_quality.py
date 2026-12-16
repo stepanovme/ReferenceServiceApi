@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.database import CounterpartyIdentifierGuard
 from app.models.counterparty_check import CounterpartyCheckDB
-from app.models.reference import CounterpartyDB, DetailsIPDB, DetailsLLCDB, DetailsPhysDB
+from app.models.reference import CounterpartyDB, CounterpartyDetailsDraftDB, DetailsIPDB, DetailsLLCDB, DetailsPhysDB
 from app.schemas import DetailsLLCCreate, DetailsLLCUpdate
 from app.services.reference_service import DuplicateCompanyError, ReferenceService
 
@@ -18,7 +18,7 @@ from app.services.reference_service import DuplicateCompanyError, ReferenceServi
 class CounterpartyQualityTests(unittest.TestCase):
     def setUp(self):
         self.engine = create_engine("sqlite://")
-        for model in (CounterpartyDB, DetailsIPDB, DetailsLLCDB, DetailsPhysDB, CounterpartyCheckDB, CounterpartyIdentifierGuard):
+        for model in (CounterpartyDB, CounterpartyDetailsDraftDB, DetailsIPDB, DetailsLLCDB, DetailsPhysDB, CounterpartyCheckDB, CounterpartyIdentifierGuard):
             model.__table__.create(self.engine)
         self.db = Session(self.engine)
         self.db.add_all([
@@ -78,6 +78,7 @@ class CounterpartyQualityTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             engine = create_engine(f"sqlite:///{Path(directory) / 'concurrency.db'}")
             CounterpartyIdentifierGuard.__table__.create(engine)
+            CounterpartyDetailsDraftDB.__table__.create(engine)
             DetailsLLCDB.__table__.create(engine)
             with Session(engine) as db:
                 db.add(CounterpartyIdentifierGuard(id=1))

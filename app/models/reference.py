@@ -1,4 +1,4 @@
-from sqlalchemy import CHAR, Boolean, Column, Date, DateTime, Integer, Numeric, String, Text
+from sqlalchemy import CHAR, JSON, Boolean, Column, Date, DateTime, Integer, Numeric, String, Text
 
 from app.database import Base
 
@@ -29,6 +29,14 @@ class CounterpartyDB(Base):
     logo_url = Column(String(500))
     created_at = Column(DateTime, nullable=False)
     updated_at = Column(DateTime)
+
+
+class CounterpartyDetailsDraftDB(Base):
+    __tablename__ = "counterparty_details_drafts"
+
+    counterparty_id = Column(CHAR(36), primary_key=True)
+    type = Column(String(10), primary_key=True)
+    data = Column(JSON, nullable=False, default=dict)
 
 
 class CounterpartyAdditionalDB(Base):

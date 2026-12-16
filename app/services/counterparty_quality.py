@@ -3,8 +3,9 @@
 from collections import defaultdict
 import re
 import unicodedata
+from types import SimpleNamespace
 
-from app.models.reference import CounterpartyDB, DetailsIPDB, DetailsLLCDB, DetailsPhysDB
+from app.models.reference import CounterpartyDB, CounterpartyDetailsDraftDB, DetailsIPDB, DetailsLLCDB, DetailsPhysDB
 
 
 def _present(value):
@@ -40,6 +41,10 @@ def counterparty_quality(db, counterparties=None):
         for row in rows:
             by_id[getattr(row, id_column.key)].append(row)
         details_by_type[kind] = by_id
+
+    for draft in db.query(CounterpartyDetailsDraftDB).all():
+        if draft.type in details_by_type and not details_by_type[draft.type].get(draft.counterparty_id):
+            details_by_type[draft.type][draft.counterparty_id].append(SimpleNamespace(**(draft.data or {})))
 
     index = defaultdict(set)
     records = {cp.id: cp for cp in counterparties}

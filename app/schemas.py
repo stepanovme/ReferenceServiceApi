@@ -190,18 +190,16 @@ class DetailsPhysUpdate(DetailsPhysCreate):
     pass
 
 
-class CounterpartyTypeLLCDetails(DetailsLLCCreate):
-    id: None = None
-    counterparties_id: Optional[str] = None
+class CounterpartyTypeLLCDetails(DetailsLLCUpdate):
+    pass
 
 
-class CounterpartyTypeIPDetails(DetailsIPCreate):
-    id: None = None
-    counterparty_id: Optional[str] = None
+class CounterpartyTypeIPDetails(DetailsIPUpdate):
+    pass
 
 
 class CounterpartyTypePhysDetails(DetailsPhysCreate):
-    person_id: str
+    pass
 
 
 class ChangeCounterpartyToLLC(BaseModel):

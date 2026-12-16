@@ -14,15 +14,17 @@ from app.database import CounterpartyIdentifierGuard
 from app.database import get_db
 from app.middleware.auth_middleware import get_session
 from app.models.counterparty_check import CounterpartyCheckDB
-from app.models.reference import CounterpartyDB, DetailsIPDB, DetailsLLCDB, DetailsPhysDB
-from app.schemas import CounterpartyTypeChange
+from app.models.reference import (CounterpartyDB, CounterpartyDetailsDraftDB, CounterpartyAdditionalDB,
+                                  BankAccountDB, PersonDB, EmployeeDB, DetailsIPDB, DetailsLLCDB, DetailsPhysDB)
+from app.schemas import CounterpartyTypeChange, DetailsLLCUpdate, DetailsPhysUpdate
 from app.services.reference_service import DuplicateCompanyError, ReferenceService
 
 
 class CounterpartyTypeChangeTests(unittest.TestCase):
     def setUp(self):
         self.engine = create_engine("sqlite://", poolclass=StaticPool, connect_args={"check_same_thread": False})
-        for model in (CounterpartyIdentifierGuard, CounterpartyDB, DetailsLLCDB, DetailsIPDB,
+        for model in (CounterpartyIdentifierGuard, CounterpartyDB, CounterpartyDetailsDraftDB,
+                      CounterpartyAdditionalDB, BankAccountDB, PersonDB, EmployeeDB, DetailsLLCDB, DetailsIPDB,
                       DetailsPhysDB, CounterpartyCheckDB):
             model.__table__.create(self.engine)
         self.db = Session(self.engine)
@@ -61,10 +63,7 @@ class CounterpartyTypeChangeTests(unittest.TestCase):
         self.assertEqual(self.db.get(CounterpartyDB, "b").type, "PHYSIC")
         self.assertEqual(self.db.query(DetailsLLCDB).count(), 1)
 
-    def test_requires_details_and_rejects_mismatched_id(self):
-        with self.assertRaises(ValueError):
-            self.change("b", {"type": "IP"})
-        self.db.rollback()
+    def test_rejects_mismatched_id(self):
         with self.assertRaises(ValueError):
             self.change("b", {"type": "IP", "details": {"inn": "123", "person_id": "p", "counterparty_id": "other"}})
         self.db.rollback()
@@ -93,6 +92,29 @@ class CounterpartyTypeChangeTests(unittest.TestCase):
             self.assertEqual(response.json(), {"id": "a", "type": "IP", "details_reused": False})
             self.assertEqual(client.patch("/counterparties/a/type", json={"type": "OTHER"}).status_code, 422)
             self.assertEqual(client.patch("/counterparties/missing/type", json={"type": "IP"}).status_code, 404)
+            self.assertEqual(client.patch("/counterparties/a/type", json={"type": "PHYSIC", "details": {}}).status_code, 200)
+            self.assertEqual(client.get("/counterparties/phys/a").status_code, 200)
+
+    def test_empty_details_for_every_type_and_edit_phys_draft(self):
+        self.change("a", {"type": "PHYSIC", "details": {}})
+        self.assertIsNone(self.service.get_counterparty_phys("a")["personal_data"]["name"])
+        self.service.update_details_phys("a", DetailsPhysUpdate(phone="123"))
+        self.assertEqual(self.service.get_counterparty_phys("a")["personal_data"]["phone"], "123")
+        self.change("a", {"type": "IP", "details": {}})
+        self.assertIsNone(self.service.get_counterparty_ip("a")["details"]["inn"])
+        self.change("b", {"type": "LLC", "details": {}})
+        self.assertIsNone(self.service.get_counterparty_llc("b")["details"]["inn"])
+
+    def test_partial_company_draft_and_duplicate_check(self):
+        self.change("b", {"type": "LLC", "details": {"inn": "123"}})
+        self.assertEqual(self.service.get_counterparty_llc("b")["details"]["inn"], "123")
+        with self.assertRaises(DuplicateCompanyError):
+            self.service.update_details_llc("b", DetailsLLCUpdate(kpp="456"))
+        self.db.rollback()
+        self.assertIsNone(self.service.get_counterparty_llc("b")["details"]["kpp"])
+        self.service.update_details_llc("b", DetailsLLCUpdate(kpp="999", ogrn="1", legal_address="A", actual_address="A", postal_address="A", director_person_id="p"))
+        self.assertIsNone(self.db.get(CounterpartyDetailsDraftDB, ("b", "LLC")))
+        self.assertEqual(self.db.query(DetailsLLCDB).filter_by(counterparties_id="b").one().inn, "123")
 
 
 if __name__ == "__main__":

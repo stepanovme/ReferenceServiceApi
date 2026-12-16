@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 import re
 from difflib import SequenceMatcher
+from types import SimpleNamespace
 
 from sqlalchemy import and_, bindparam, func, or_, text
 from sqlalchemy.exc import IntegrityError
@@ -23,6 +24,7 @@ from app.models.reference import (
     ContractDB,
     CounterpartyAdditionalDB,
     CounterpartyDB,
+    CounterpartyDetailsDraftDB,
     CounterpartyTaxSettingDB,
     DetailsIPDB,
     DetailsLLCDB,
@@ -627,6 +629,14 @@ class ReferenceService:
         level, checked_at = self._latest_risk([counterparty_id]).get(counterparty_id, (None, None))
         return {"risk_level": level, "risk_checked_at": checked_at}
 
+    def _draft_details(self, counterparty_id: str, kind: str, model):
+        draft = self.db.get(CounterpartyDetailsDraftDB, (counterparty_id, kind))
+        if not draft:
+            return None
+        values = {column.name: None for column in model.__table__.columns}
+        values.update(draft.data or {})
+        return SimpleNamespace(**values)
+
     def list_counterparties(self, counterparty_type: str | None, is_internal: bool | None):
         query = self.db.query(CounterpartyDB)
         if counterparty_type:
@@ -650,6 +660,11 @@ class ReferenceService:
                 ):
                     if types_by_id[counterparty_id] == kind:
                         inn_by_id.setdefault(counterparty_id, inn)
+            for draft in self.db.query(CounterpartyDetailsDraftDB).filter(
+                CounterpartyDetailsDraftDB.counterparty_id.in_(ids)
+            ).all():
+                if types_by_id[draft.counterparty_id] == draft.type:
+                    inn_by_id.setdefault(draft.counterparty_id, (draft.data or {}).get("inn"))
         return [
             {
                 "id": cp.id,
@@ -683,7 +698,9 @@ class ReferenceService:
             .first()
         )
         if not details:
-            return None
+            details = self._draft_details(counterparty_id, "LLC", DetailsLLCDB)
+            if not details:
+                return None
 
         additional = (
             self.db.query(CounterpartyAdditionalDB.additional_okved)
@@ -783,7 +800,9 @@ class ReferenceService:
             .first()
         )
         if not details:
-            return None
+            details = self._draft_details(counterparty_id, "IP", DetailsIPDB)
+            if not details:
+                return None
 
         additional = (
             self.db.query(CounterpartyAdditionalDB.additional_okved)
@@ -852,11 +871,11 @@ class ReferenceService:
             .first()
         )
         if not details:
-            return None
+            details = self._draft_details(counterparty_id, "PHYSIC", DetailsPhysDB)
+            if not details:
+                return None
 
         person = self.db.query(PersonDB).filter(PersonDB.id == details.person_id).first()
-        if not person:
-            return None
 
         employee = (
             self.db.query(EmployeeDB)
@@ -876,12 +895,12 @@ class ReferenceService:
                 "logo_url": counterparty.logo_url,
             },
             "personal_data": {
-                "name": person.name,
-                "last_name": person.last_naem,
-                "middle_name": person.middle_name,
-                "birth_date": person.birth_date,
-                "phone": details.phone or person.phone_personal,
-                "email": details.email or person.email_personal,
+                "name": person.name if person else None,
+                "last_name": person.last_naem if person else None,
+                "middle_name": person.middle_name if person else None,
+                "birth_date": person.birth_date if person else None,
+                "phone": details.phone or (person.phone_personal if person else None),
+                "email": details.email or (person.email_personal if person else None),
             },
             "passport": {
                 "series": details.passport_series,
@@ -1157,6 +1176,17 @@ class ReferenceService:
         ip_by_id = {row.counterparty_id: row for row in ip_rows}
         phys_by_id = {row.counterparty_id: row for row in phys_rows}
 
+        for draft in self.db.query(CounterpartyDetailsDraftDB).filter(
+            CounterpartyDetailsDraftDB.counterparty_id.in_(counterparty_ids)
+        ).all():
+            model, target = {
+                "LLC": (DetailsLLCDB, llc_by_id), "IP": (DetailsIPDB, ip_by_id),
+                "PHYSIC": (DetailsPhysDB, phys_by_id),
+            }[draft.type]
+            values = {column.name: None for column in model.__table__.columns}
+            values.update(draft.data or {})
+            target.setdefault(draft.counterparty_id, SimpleNamespace(**values))
+
         person_ids = set()
         for row in llc_rows:
             person_ids.add(row.director_person_id)
@@ -1378,7 +1408,7 @@ class ReferenceService:
         if not counterparty:
             return None
         if counterparty.type == payload.type:
-            if payload.details is not None:
+            if payload.details is not None and payload.details.model_dump(exclude_unset=True):
                 raise ValueError("Тип не изменился; используйте редактирование реквизитов")
             return {"id": counterparty.id, "type": counterparty.type, "details_reused": True}
 
@@ -1388,28 +1418,50 @@ class ReferenceService:
             "PHYSIC": (DetailsPhysDB, DetailsPhysDB.counterparty_id, "counterparty_id"),
         }[payload.type]
         existing = self.db.query(model).filter(id_column == counterparty_id).first()
-        if existing and payload.details is not None:
+        draft = self.db.get(CounterpartyDetailsDraftDB, (counterparty_id, payload.type))
+        supplied = payload.details.model_dump(exclude_unset=True, mode="json") if payload.details else {}
+        if (existing or draft) and supplied:
             raise ValueError("Реквизиты этого типа уже существуют; верните тип без поля details и отредактируйте их")
-        if not existing and payload.details is None:
-            raise ValueError("Для нового типа необходимо передать реквизиты в поле details")
-        if not existing:
-            data = payload.details.model_dump(exclude_none=True)
+        if not existing and not draft:
+            data = supplied
             provided_id = data.pop(id_field, None)
             if provided_id is not None and provided_id != counterparty_id:
                 raise ValueError(f"{id_field} не совпадает с идентификатором контрагента")
-            data[id_field] = counterparty_id
-            if payload.type == "LLC":
-                data["inn"], data["kpp"] = self._check_company_identifiers(data["inn"], data["kpp"])
-            self.db.add(model(**data))
+            for key in ("short_name", "full_name", "is_internal", "contract_prefix"):
+                if key in data:
+                    self._apply_patch_values(counterparty, {key: data.pop(key)}, {"short_name", "full_name", "is_internal"})
+            self._save_details_draft(counterparty_id, payload.type, data)
         counterparty.type = payload.type
         try:
             self.db.commit()
         except IntegrityError:
             self.db.rollback()
             raise ValueError("Не удалось сохранить реквизиты нового типа")
-        return {"id": counterparty.id, "type": counterparty.type, "details_reused": bool(existing)}
+        return {"id": counterparty.id, "type": counterparty.type, "details_reused": bool(existing or draft)}
 
-    def _check_company_identifiers(self, inn: str, kpp: str, exclude_id: int | None = None):
+    def _save_details_draft(self, counterparty_id: str, kind: str, data: dict):
+        model, create_schema, id_field, required = {
+            "LLC": (DetailsLLCDB, DetailsLLCCreate, "counterparties_id", ("inn", "kpp", "ogrn", "legal_address", "actual_address", "postal_address", "director_person_id")),
+            "IP": (DetailsIPDB, DetailsIPCreate, "counterparty_id", ("inn", "person_id")),
+            "PHYSIC": (DetailsPhysDB, DetailsPhysCreate, "counterparty_id", ("person_id",)),
+        }[kind]
+        draft = self.db.get(CounterpartyDetailsDraftDB, (counterparty_id, kind))
+        merged = {**((draft.data or {}) if draft else {}), **data}
+        if kind == "LLC" and merged.get("inn") and merged.get("kpp"):
+            merged["inn"], merged["kpp"] = self._check_company_identifiers(
+                merged["inn"], merged["kpp"], exclude_draft_id=counterparty_id
+            )
+        if all(merged.get(field) and str(merged[field]).strip() for field in required):
+            values = create_schema.model_validate({**merged, id_field: counterparty_id}).model_dump(exclude_none=True)
+            self.db.add(model(**values))
+            if draft:
+                self.db.delete(draft)
+        elif draft:
+            draft.data = merged
+        else:
+            self.db.add(CounterpartyDetailsDraftDB(counterparty_id=counterparty_id, type=kind, data=merged))
+
+    def _check_company_identifiers(self, inn: str, kpp: str, exclude_id: int | None = None, exclude_draft_id: str | None = None):
         inn = "".join(inn.split()) if inn else ""
         kpp = "".join(kpp.split()) if kpp else ""
         if not inn or not kpp:
@@ -1440,6 +1492,14 @@ class ReferenceService:
             raise DuplicateCompanyError(
                 f"Организация с такими ИНН и КПП уже существует: {duplicate.counterparties_id}"
             )
+        for draft in self.db.query(CounterpartyDetailsDraftDB).filter_by(type="LLC").all():
+            if draft.counterparty_id == exclude_draft_id:
+                continue
+            data = draft.data or {}
+            if "".join((data.get("inn") or "").split()) == inn and "".join((data.get("kpp") or "").split()) == kpp:
+                raise DuplicateCompanyError(
+                    f"Организация с такими ИНН и КПП уже существует: {draft.counterparty_id}"
+                )
         return inn, kpp
 
     def create_details_llc(self, payload: DetailsLLCCreate):
@@ -1482,6 +1542,23 @@ class ReferenceService:
             "email": details.email,
         }
 
+    def _update_draft(self, counterparty, payload, kind):
+        draft = self.db.get(CounterpartyDetailsDraftDB, (counterparty.id, kind))
+        if not draft:
+            return None
+        data = payload.model_dump(exclude_unset=True, mode="json")
+        id_field = "counterparties_id" if kind == "LLC" else "counterparty_id"
+        if data.get(id_field) and data[id_field] != counterparty.id:
+            raise ValueError(f"{id_field} не совпадает с идентификатором контрагента")
+        data.pop(id_field, None)
+        for key in ("short_name", "full_name", "is_internal", "contract_prefix"):
+            if key in data:
+                self._apply_patch_values(counterparty, {key: data.pop(key)}, {"short_name", "full_name", "is_internal"})
+        self._save_details_draft(counterparty.id, kind, data)
+        self.db.commit()
+        return {"LLC": self.get_counterparty_llc, "IP": self.get_counterparty_ip,
+                "PHYSIC": self.get_counterparty_phys}[kind](counterparty.id)
+
     def update_details_llc(self, counterparty_id: str, payload: DetailsLLCUpdate):
         counterparty = (
             self.db.query(CounterpartyDB)
@@ -1493,6 +1570,8 @@ class ReferenceService:
             .filter(DetailsLLCDB.counterparties_id == counterparty_id)
             .first()
         )
+        if counterparty and not details:
+            return self._update_draft(counterparty, payload, "LLC")
         if not counterparty or not details:
             return None
 
@@ -1557,6 +1636,8 @@ class ReferenceService:
             .filter(DetailsIPDB.counterparty_id == counterparty_id)
             .first()
         )
+        if counterparty and not details:
+            return self._update_draft(counterparty, payload, "IP")
         if not counterparty or not details:
             return None
 
@@ -1601,6 +1682,8 @@ class ReferenceService:
             .filter(DetailsPhysDB.counterparty_id == counterparty_id)
             .first()
         )
+        if counterparty and not details:
+            return self._update_draft(counterparty, payload, "PHYSIC")
         if not counterparty or not details:
             return None
 
