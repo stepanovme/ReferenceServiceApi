@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime
-from typing import Optional
+from typing import Annotated, Literal, Optional, Union
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -188,6 +188,41 @@ class DetailsPhysUpdate(DetailsPhysCreate):
     full_name: Optional[str] = None
     is_internal: Optional[bool] = None
     pass
+
+
+class CounterpartyTypeLLCDetails(DetailsLLCCreate):
+    id: None = None
+    counterparties_id: Optional[str] = None
+
+
+class CounterpartyTypeIPDetails(DetailsIPCreate):
+    id: None = None
+    counterparty_id: Optional[str] = None
+
+
+class CounterpartyTypePhysDetails(DetailsPhysCreate):
+    person_id: str
+
+
+class ChangeCounterpartyToLLC(BaseModel):
+    type: Literal["LLC"]
+    details: Optional[CounterpartyTypeLLCDetails] = None
+
+
+class ChangeCounterpartyToIP(BaseModel):
+    type: Literal["IP"]
+    details: Optional[CounterpartyTypeIPDetails] = None
+
+
+class ChangeCounterpartyToPhys(BaseModel):
+    type: Literal["PHYSIC"]
+    details: Optional[CounterpartyTypePhysDetails] = None
+
+
+CounterpartyTypeChange = Annotated[
+    Union[ChangeCounterpartyToLLC, ChangeCounterpartyToIP, ChangeCounterpartyToPhys],
+    Field(discriminator="type"),
+]
 
 
 class PersonCreate(BaseModel):

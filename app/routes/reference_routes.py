@@ -10,6 +10,7 @@ from app.schemas import (
     CounterpartyAdditionalCreate,
     CounterpartyAdditionalUpdate,
     CounterpartyCreate,
+    CounterpartyTypeChange,
     DetailsIPCreate,
     DetailsIPUpdate,
     DetailsLLCCreate,
@@ -33,7 +34,7 @@ from app.schemas import (
     WorkTypeUpdate,
     WorkTypeCreate,
 )
-from app.services.reference_service import ReferenceService
+from app.services.reference_service import DuplicateCompanyError, ReferenceService
 
 base_dependencies = [Depends(get_session)]
 
@@ -443,6 +444,19 @@ def list_counterparties(
     return service.list_counterparties(type, is_internal)
 
 
+@counterparties_router.patch("/{counterparty_id}/type", summary="Изменить тип контрагента")
+def change_counterparty_type(counterparty_id: str, payload: CounterpartyTypeChange, db: DbSession):
+    try:
+        result = ReferenceService(db).change_counterparty_type(counterparty_id, payload)
+    except DuplicateCompanyError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    if result is None:
+        raise HTTPException(status_code=404, detail="Контрагент не найден")
+    return result
+
+
 @counterparties_router.get("/llc/{counterparty_id}", summary="ООО: детальная информация")
 def get_llc(counterparty_id: str, db: DbSession):
     service = ReferenceService(db)
@@ -457,6 +471,8 @@ def update_llc(counterparty_id: str, payload: DetailsLLCUpdate, db: DbSession):
     service = ReferenceService(db)
     try:
         data = service.update_details_llc(counterparty_id, payload)
+    except DuplicateCompanyError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     if not data:
@@ -630,7 +646,12 @@ def create_counterparty(payload: CounterpartyCreate, db: DbSession):
 @counterparties_router.post("/llc", summary="Создать данные ООО")
 def create_llc(payload: DetailsLLCCreate, db: DbSession):
     service = ReferenceService(db)
-    return service.create_details_llc(payload)
+    try:
+        return service.create_details_llc(payload)
+    except DuplicateCompanyError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @counterparties_router.post("/ip", summary="Создать данные ИП")

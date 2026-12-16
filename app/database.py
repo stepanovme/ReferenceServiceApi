@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
 from fastapi import Depends, HTTPException, Request
-from sqlalchemy import URL, create_engine, text
+from sqlalchemy import URL, Column, Integer, create_engine, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
@@ -17,6 +17,12 @@ logger = logging.getLogger(__name__)
 
 class Base(DeclarativeBase):
     pass
+
+
+class CounterpartyIdentifierGuard(Base):
+    __tablename__ = "counterparty_identifier_guard"
+
+    id = Column(Integer, primary_key=True)
 
 
 @dataclass
@@ -148,6 +154,11 @@ def init_db():
         engine = tenant.reference_engine
         Base.metadata.create_all(bind=engine)
         with engine.connect() as conn:
+            conn.execute(text(
+                "INSERT INTO counterparty_identifier_guard (id) VALUES (1) "
+                "ON DUPLICATE KEY UPDATE id = id"
+            ))
+            conn.commit()
             for table, column, ddl in (
                 ("counterparties", "logo_url", "VARCHAR(500) NULL"),
                 ("details_ip", "legal_address", "TEXT NULL"),

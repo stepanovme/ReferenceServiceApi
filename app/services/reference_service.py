@@ -6,9 +6,11 @@ from pathlib import Path
 import re
 from difflib import SequenceMatcher
 
-from sqlalchemy import bindparam, or_, text
+from sqlalchemy import and_, bindparam, func, or_, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, aliased
+
+from app.database import CounterpartyIdentifierGuard
 
 UPLOADS_DIR = Path(__file__).resolve().parent.parent.parent / "uploads"
 LOGOS_DIR = UPLOADS_DIR / "logos"
@@ -79,6 +81,14 @@ TAX_SYSTEMS = {
     "ESHN": "ЕСХН",
 }
 VAT_RATES = {0, 5, 7, 10, 22}
+IDENTIFIER_WHITESPACE = tuple(chr(code) for code in (
+    *range(9, 14), *range(28, 33), 0x85, 0xA0, 0x1680,
+    *range(0x2000, 0x200B), 0x2028, 0x2029, 0x202F, 0x205F, 0x3000,
+))
+
+
+class DuplicateCompanyError(ValueError):
+    pass
 
 
 def _full_name(person: PersonDB) -> str:
@@ -629,15 +639,17 @@ class ReferenceService:
         inn_by_id: dict[str, str | None] = {}
         if counterparties:
             ids = [cp.id for cp in counterparties]
-            for model, id_column in (
-                (DetailsLLCDB, DetailsLLCDB.counterparties_id),
-                (DetailsIPDB, DetailsIPDB.counterparty_id),
-                (DetailsPhysDB, DetailsPhysDB.counterparty_id),
+            types_by_id = {cp.id: cp.type for cp in counterparties}
+            for kind, model, id_column in (
+                ("LLC", DetailsLLCDB, DetailsLLCDB.counterparties_id),
+                ("IP", DetailsIPDB, DetailsIPDB.counterparty_id),
+                ("PHYSIC", DetailsPhysDB, DetailsPhysDB.counterparty_id),
             ):
                 for counterparty_id, inn in (
                     self.db.query(id_column, model.inn).filter(id_column.in_(ids)).all()
                 ):
-                    inn_by_id.setdefault(counterparty_id, inn)
+                    if types_by_id[counterparty_id] == kind:
+                        inn_by_id.setdefault(counterparty_id, inn)
         return [
             {
                 "id": cp.id,
@@ -1010,9 +1022,9 @@ class ReferenceService:
         pattern = f"%{query_text}%"
         counterparties = (
             self.db.query(CounterpartyDB)
-            .outerjoin(DetailsLLCDB, DetailsLLCDB.counterparties_id == CounterpartyDB.id)
-            .outerjoin(DetailsIPDB, DetailsIPDB.counterparty_id == CounterpartyDB.id)
-            .outerjoin(DetailsPhysDB, DetailsPhysDB.counterparty_id == CounterpartyDB.id)
+            .outerjoin(DetailsLLCDB, and_(CounterpartyDB.type == "LLC", DetailsLLCDB.counterparties_id == CounterpartyDB.id))
+            .outerjoin(DetailsIPDB, and_(CounterpartyDB.type == "IP", DetailsIPDB.counterparty_id == CounterpartyDB.id))
+            .outerjoin(DetailsPhysDB, and_(CounterpartyDB.type == "PHYSIC", DetailsPhysDB.counterparty_id == CounterpartyDB.id))
             .filter(
                 or_(
                     CounterpartyDB.short_name.ilike(pattern),
@@ -1352,8 +1364,87 @@ class ReferenceService:
             "created_at": counterparty.created_at,
         }
 
+    def change_counterparty_type(self, counterparty_id: str, payload):
+        # Acquire the guard before the counterparty row to preserve lock ordering
+        # with other paths that validate company identifiers.
+        locked = self.db.query(CounterpartyIdentifierGuard).filter_by(id=1).update(
+            {CounterpartyIdentifierGuard.id: 1}, synchronize_session=False
+        )
+        if locked != 1:
+            raise RuntimeError("Блокировка проверки ИНН и КПП не инициализирована")
+        counterparty = (self.db.query(CounterpartyDB)
+                        .filter(CounterpartyDB.id == counterparty_id)
+                        .with_for_update().first())
+        if not counterparty:
+            return None
+        if counterparty.type == payload.type:
+            if payload.details is not None:
+                raise ValueError("Тип не изменился; используйте редактирование реквизитов")
+            return {"id": counterparty.id, "type": counterparty.type, "details_reused": True}
+
+        model, id_column, id_field = {
+            "LLC": (DetailsLLCDB, DetailsLLCDB.counterparties_id, "counterparties_id"),
+            "IP": (DetailsIPDB, DetailsIPDB.counterparty_id, "counterparty_id"),
+            "PHYSIC": (DetailsPhysDB, DetailsPhysDB.counterparty_id, "counterparty_id"),
+        }[payload.type]
+        existing = self.db.query(model).filter(id_column == counterparty_id).first()
+        if existing and payload.details is not None:
+            raise ValueError("Реквизиты этого типа уже существуют; верните тип без поля details и отредактируйте их")
+        if not existing and payload.details is None:
+            raise ValueError("Для нового типа необходимо передать реквизиты в поле details")
+        if not existing:
+            data = payload.details.model_dump(exclude_none=True)
+            provided_id = data.pop(id_field, None)
+            if provided_id is not None and provided_id != counterparty_id:
+                raise ValueError(f"{id_field} не совпадает с идентификатором контрагента")
+            data[id_field] = counterparty_id
+            if payload.type == "LLC":
+                data["inn"], data["kpp"] = self._check_company_identifiers(data["inn"], data["kpp"])
+            self.db.add(model(**data))
+        counterparty.type = payload.type
+        try:
+            self.db.commit()
+        except IntegrityError:
+            self.db.rollback()
+            raise ValueError("Не удалось сохранить реквизиты нового типа")
+        return {"id": counterparty.id, "type": counterparty.type, "details_reused": bool(existing)}
+
+    def _check_company_identifiers(self, inn: str, kpp: str, exclude_id: int | None = None):
+        inn = "".join(inn.split()) if inn else ""
+        kpp = "".join(kpp.split()) if kpp else ""
+        if not inn or not kpp:
+            raise ValueError("ИНН и КПП должны быть заполнены")
+
+        # Serialize identifier changes until commit, including across worker processes.
+        # A locking read below sees the latest committed data even under MySQL's
+        # default REPEATABLE READ isolation level.
+        locked = self.db.query(CounterpartyIdentifierGuard).filter_by(id=1).update(
+            {CounterpartyIdentifierGuard.id: 1}, synchronize_session=False
+        )
+        if locked != 1:
+            raise RuntimeError("Блокировка проверки ИНН и КПП не инициализирована")
+
+        def normalized(column):
+            for char in IDENTIFIER_WHITESPACE:
+                column = func.replace(column, char, "")
+            return column
+
+        query = self.db.query(DetailsLLCDB).filter(
+            normalized(DetailsLLCDB.inn) == inn,
+            normalized(DetailsLLCDB.kpp) == kpp,
+        )
+        if exclude_id is not None:
+            query = query.filter(DetailsLLCDB.id != exclude_id)
+        duplicate = query.with_for_update().first()
+        if duplicate:
+            raise DuplicateCompanyError(
+                f"Организация с такими ИНН и КПП уже существует: {duplicate.counterparties_id}"
+            )
+        return inn, kpp
+
     def create_details_llc(self, payload: DetailsLLCCreate):
         data = payload.model_dump(exclude_none=True)
+        data["inn"], data["kpp"] = self._check_company_identifiers(data["inn"], data["kpp"])
         details = DetailsLLCDB(**data)
         self.db.add(details)
         self.db.commit()
@@ -1408,6 +1499,18 @@ class ReferenceService:
         data = payload.model_dump(exclude_unset=True)
         if not data:
             return self.get_counterparty_llc(counterparty_id)
+
+        if "inn" in data or "kpp" in data:
+            inn = data.get("inn", details.inn)
+            kpp = data.get("kpp", details.kpp)
+            if ("".join((inn or "").split()), "".join((kpp or "").split())) != (
+                "".join((details.inn or "").split()), "".join((details.kpp or "").split())
+            ):
+                inn, kpp = self._check_company_identifiers(inn, kpp, details.id)
+                if "inn" in data:
+                    data["inn"] = inn
+                if "kpp" in data:
+                    data["kpp"] = kpp
 
         counterparty_fields = {"short_name", "full_name", "is_internal", "contract_prefix"}
         detail_required_fields = {
